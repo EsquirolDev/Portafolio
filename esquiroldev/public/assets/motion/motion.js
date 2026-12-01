@@ -282,6 +282,24 @@ const ENTER_LEAF = 'p, dl, ul, ol, a, button, img, picture, video, figure, block
 function maskWords(h1) {
   // an h1 another script reworks (layout.js: a live word, letters, a picture in the line) rises whole
   if (h1.matches('[data-ly-letters], [data-enter-whole]') || h1.querySelector('.ly-word, .ly-pic, .ly-mark, svg, img')) return null;
+  // the line each word sits on in the h1 as written: word masks are inline-blocks and would let the
+  // browser (text-wrap: balance) break the lines elsewhere, so the words would jump a line when the
+  // h1 gets its own nodes back. The masked copy keeps these lines with a <br> and no wrapping.
+  const setOn = [];
+  const range = document.createRange();
+  const texts = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT);
+  let lineTop = null;
+  while (texts.nextNode()) {
+    const t = texts.currentNode, re = /\S+/g;
+    let m;
+    while ((m = re.exec(t.data))) {
+      range.setStart(t, m.index); range.setEnd(t, m.index + m[0].length);
+      // the first box: a word that ends a line can report a sliver on the next one too
+      const top = [...range.getClientRects()].find(r => r.width)?.top ?? 0;
+      if (lineTop === null || Math.abs(top - lineTop) > 3) { setOn.push(setOn.length ? (setOn[setOn.length - 1] + 1) : 0); lineTop = top; }
+      else setOn.push(setOn[setOn.length - 1]);
+    }
+  }
   const own = document.createDocumentFragment();
   own.append(...h1.childNodes);
   const copy = own.cloneNode(true);
@@ -300,6 +318,9 @@ function maskWords(h1) {
     n.replaceWith(frag);
   });
   walk(copy);
+  if (words.length !== setOn.length) return (h1.append(own), null);
+  words.forEach((w, k) => { if (k && setOn[k] !== setOn[k - 1]) w.before(document.createElement('br')); });
+  h1.classList.add('m-lines');
   const label = h1.hasAttribute('aria-label');
   if (!label) h1.setAttribute('aria-label', own.textContent.replace(/\s+/g, ' ').trim());
   h1.append(copy);
@@ -308,7 +329,7 @@ function maskWords(h1) {
   const lines = [];
   let top = null;
   words.forEach(w => { const t = w.getBoundingClientRect().top; if (top === null || Math.abs(t - top) > 3) { lines.push([]); top = t; } lines[lines.length - 1].push(w.firstChild); });
-  return { lines, restore() { h1.replaceChildren(own); if (!label) h1.removeAttribute('aria-label'); } };
+  return { lines, restore() { h1.replaceChildren(own); h1.classList.remove('m-lines'); if (!label) h1.removeAttribute('aria-label'); } };
 }
 function enterSteps(hero, h1, media) {
   // what follows (and precedes) the h1 in its column, as whole blocks in reading order; a box of
