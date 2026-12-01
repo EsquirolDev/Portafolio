@@ -1,0 +1,83 @@
+/* nova-puente.css — traduce las variables de NovaHub a los tokens de Nova.
+   Orden de carga: nova/tokens.css → nova/bundle.css → style.css → este archivo.
+   Si cambias un color, cámbialo en tokens.css (o en tokens.json), no aquí. */
+
+:root {
+  /* superficies */
+  --bg: var(--surface);                 /* la mesa */
+  --module: var(--surface-raised);      /* cara de cada módulo */
+  --module-hi: #ffffff;                 /* brillo del canto superior */
+  --edge: var(--line);                  /* canto inferior: relieve */
+  --hover: var(--surface-sunken);       /* Nova: los neutros pasan a sunken en hover */
+  --sunk: var(--surface-sunken);
+  --line-hi: var(--line-strong);        /* contorno de controles, ≥3:1 */
+  --off-bg: var(--line-strong);         /* pista del switch apagado */
+
+  /* texto */
+  --soft: var(--ink-muted);
+  --faint: var(--ink-subtle);
+
+  /* marca: --nova, --nova-soft, --ink y --line ya vienen de tokens.css con el mismo nombre */
+  --nova-text: var(--nova-ink);
+  --nova-edge: var(--nova-ink);
+  --nova-deep: color-mix(in srgb, var(--nova-ink) 75%, #000);
+  --chart: var(--nova);
+
+  /* estados */
+  --ok: var(--success);   --ok-bg: var(--success-soft);
+  --warn: var(--warning); --warn-bg: var(--warning-soft);
+  --err: var(--danger);   --err-bg: var(--danger-soft);
+
+  /* pantallas: la consola y el LCD son siempre oscuros (valores del tema oscuro de Nova) */
+  --screen: #0e0f11;  --screen-ink: #eeeeea;  --screen-dim: #a6a8ae;
+  --lcd: #08090a;     --lcd-ink: #ff8a5c;
+
+  /* tipografía: Instrument Sans para UI, Bricolage para la marca, JetBrains Mono para datos */
+  --f-ui: var(--font-sans);
+  --f-brand: var(--font-display);
+  --f-mono: var(--font-mono);
+
+  /* radios */
+  --r: var(--radius-lg);
+  --r-key: var(--radius-md);
+  --r-sm: var(--radius-sm);
+}
+:root[data-theme="dark"] {
+  --module-hi: rgba(255, 255, 255, .04);
+  --edge: var(--surface-sunken);
+}
+
+/* ── colores que style.css tenía escritos a mano ── */
+
+::selection { background: var(--nova); color: var(--on-nova); }
+.term-out::selection, .term-out *::selection,
+.ed-input::selection { background: color-mix(in srgb, var(--nova) 55%, transparent); color: #fff; }
+
+/* texto sobre relleno nova: on-nova (blanco en claro, casi negro en oscuro) */
+.btn.primary, .btn.power.on, .key[aria-checked="true"], .ls-chip.on, .tab .count,
+body.remote-mode .srv-btn, .day.on { color: var(--on-nova); }
+.btn.primary:hover, .key[aria-checked="true"]:hover { background: var(--nova-ink); }
+.rm-item input:checked + .rm-check::after { border-color: var(--on-nova); }
+
+/* marca: el cuadrado nova sustituye al orbe (Nova no usa círculos como motivo) */
+.orb { width: 8px; height: 8px; border-radius: 1px; background: var(--nova); box-shadow: none; }
+.login .orb { width: 12px; height: 12px; box-shadow: none; }
+
+/* terminal */
+.lsearch.on { background: color-mix(in srgb, var(--nova) 14%, transparent); }
+.term-in .prompt b { color: #a6e33a; }            /* signal (oscuro) */
+.term-in .prompt i { color: #ff8a5c; }            /* nova-ink (oscuro) */
+.term-in input { caret-color: #ff7240; }
+.term-in input::placeholder { color: #8d9096; }
+.term-in .btn { background: #17181b; border-color: #2a2c31; box-shadow: 0 2px 0 #08090a; }
+.term-out { scrollbar-color: #2a2c31 transparent; }
+.tk-c { color: #8d9096; }
+.tk-k { color: #ff8a5c; }
+.doc-code pre { background: #17181b; color: #eeeeea; }
+
+/* sombras y fondos con tinte morado → neutros */
+.term.max { box-shadow: 0 0 0 100vmax rgba(8, 9, 10, .6), 0 30px 80px rgba(0, 0, 0, .5); }
+.docs-backdrop.open, dialog::backdrop { background: rgba(8, 9, 10, .45); }
+#offline::before { background: var(--danger); }
+.toast.ok::before { background: var(--success); }
+.toast.error::before { background: var(--danger); }

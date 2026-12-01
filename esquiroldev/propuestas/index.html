@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Del NovaFolio antiguo al nuevo · EsquirolDev</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eef0f3; --surface: #e2e5ea; --card: #f7f8fa; --ink: #0b0c0e; --muted: #5d6470;
+    --accent: #1f2de6; --line: color-mix(in oklab, #0b0c0e 11%, transparent); --line-strong: color-mix(in oklab, #0b0c0e 20%, transparent);
+    --ease: cubic-bezier(.16, 1, .3, 1);
+    font-family: "Albert Sans", system-ui, sans-serif; color: var(--ink); background: var(--surface);
+  }
+  * { box-sizing: border-box; }
+  ::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+  html, body { height: 100%; margin: 0; }
+  body { display: grid; grid-template-columns: 360px 1fr; }
+
+  .panel { display: flex; flex-direction: column; min-height: 0; background: var(--bg); border-right: 1px solid var(--line); }
+  .panel__head { padding: 24px 24px 16px; }
+  .panel__head h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+  .panel__head p { margin: 6px 0 0; font-size: 14px; line-height: 1.45; color: var(--muted); }
+  .panel__bulk { display: flex; gap: 8px; padding: 0 24px 16px; border-bottom: 1px solid var(--line); }
+  .panel__list { list-style: none; margin: 0; padding: 8px 12px 24px; overflow-y: auto; flex: 1; scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+
+  .prop { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 12px; border-radius: 6px; transition: background-color 200ms var(--ease); }
+  .prop + .prop { margin-top: 2px; }
+  .prop:hover { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+  .prop.is-on { background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .prop__title { font-weight: 600; font-size: 15px; line-height: 1.3; display: flex; gap: 8px; align-items: baseline; }
+  .prop__n { font: 500 12px/1 "DM Mono", monospace; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .prop__desc { grid-column: 1 / -1; margin: 0; font-size: 13.5px; line-height: 1.45; color: var(--muted); }
+  .prop__go { grid-column: 1 / -1; justify-self: start; margin-top: 4px; padding: 4px 0; border: 0; background: none; font: 500 13px/1.2 inherit; font-family: inherit; color: var(--accent); cursor: pointer; text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--accent) 35%, transparent); text-underline-offset: 3px; }
+  .prop__go:hover { text-decoration-color: currentColor; }
+  .prop__go:disabled { color: var(--muted); cursor: default; text-decoration: none; }
+
+  .switch { position: relative; width: 36px; height: 20px; flex: none; margin-top: 1px; }
+  .switch input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+  .switch span { position: absolute; inset: 0; border-radius: 999px; background: color-mix(in oklab, var(--ink) 18%, transparent); transition: background-color 200ms var(--ease); pointer-events: none; }
+  .switch span::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(11 12 14 / .25); transition: transform 260ms var(--ease); }
+  .switch input:checked + span { background: var(--accent); }
+  .switch input:checked + span::after { transform: translateX(16px); }
+  .switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .btn { height: 32px; padding: 0 12px; border-radius: 4px; border: 1px solid var(--line-strong); background: var(--card); font: 500 13px/1 inherit; font-family: inherit; color: var(--ink); cursor: pointer; transition: border-color 160ms ease, background-color 160ms ease; }
+  .btn:hover { border-color: var(--ink); }
+  .btn[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .stage { display: grid; grid-template-rows: auto auto 1fr; min-width: 0; min-height: 0; }
+  .stage__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: var(--bg); }
+  .stage__note { margin: 0; padding: 8px 20px; font-size: 13px; color: var(--muted); background: var(--bg); border-bottom: 1px solid var(--line); }
+  .stage__note code { font-family: "DM Mono", monospace; color: var(--ink); }
+  .prop__from { grid-column: 1 / -1; margin: 2px 0 0; font-size: 13px; line-height: 1.45; color: var(--ink); }
+  .prop__from span { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 3px; background: #fde9df; color: #b3340a; font: 500 11px/18px "DM Mono", monospace; }
+  .stage__state { font-size: 13px; color: var(--muted); }
+  .stage__state strong { color: var(--ink); font-weight: 600; }
+  .seg { display: inline-flex; gap: 4px; }
+  .stage__view { display: grid; place-items: start center; overflow: auto; padding: 20px; min-height: 0; }
+  .stage__view iframe { display: block; width: 100%; height: calc(100vh - 104px); min-height: 600px; border: 1px solid var(--line); border-radius: 6px; background: #eef0f3; box-shadow: 0 6px 24px -12px rgb(11 12 14 / .25); transition: width 360ms var(--ease); }
+  .stage__view.is-mobile iframe { width: 390px; height: 844px; min-height: 0; }
+
+  [hidden] { display: none !important; }
+  .local { min-height: 100%; display: grid; place-items: center; padding: 32px; background: var(--bg); }
+  .local__box { max-width: 520px; }
+  .local__box h1 { margin: 0 0 12px; font-size: 24px; font-weight: 600; letter-spacing: -0.015em; }
+  .local__box p { margin: 0 0 12px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+  .local__box code { font-family: "DM Mono", monospace; font-size: 0.92em; color: var(--ink); }
+  .local__box pre { margin: 0 0 12px; padding: 12px 16px; border-radius: 6px; background: var(--card); box-shadow: 0 0 0 1px var(--line); }
+  .local__box a { color: var(--accent); text-underline-offset: 3px; }
+  @media (max-width: 900px) { body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; } .panel { max-height: 45vh; border-right: 0; border-bottom: 1px solid var(--line); } }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<aside class="panel" aria-label="Propuestas">
+  <div class="panel__head">
+    <h1>Lo mejor del NovaFolio antiguo</h1>
+    <p>Las propuestas 1 a 5 ya están en la web. Quedan estas tres del portafolio antiguo: actívalas para verlas sobre la web real; la página principal no se toca.</p>
+  </div>
+  <div class="panel__bulk">
+    <button class="btn" type="button" data-bulk="all">Activar todas</button>
+    <button class="btn" type="button" data-bulk="none">Ver la original</button>
+  </div>
+  <ul class="panel__list" id="list"></ul>
+</aside>
+
+<section class="stage" aria-label="Vista previa">
+  <div class="stage__bar">
+    <div class="seg" role="group" aria-label="Qué web ver">
+      <button class="btn" type="button" data-vista="nuevo" aria-pressed="true">Nuevo + propuestas</button>
+      <button class="btn" type="button" data-vista="antiguo" aria-pressed="false">Antiguo</button>
+    </div>
+    <p class="stage__state" id="state" aria-live="polite"></p>
+    <div class="seg" role="group" aria-label="Tamaño de la vista previa">
+      <button class="btn" type="button" data-size="desktop" aria-pressed="true">Escritorio</button>
+      <button class="btn" type="button" data-size="mobile" aria-pressed="false">Móvil</button>
+    </div>
+  </div>
+  <p class="stage__note" id="aviso-antiguo" hidden>El antiguo se sirve aparte: si no carga, abre <code>iniciar-local.bat</code> (puerto 8080).</p>
+  <div class="stage__view" id="view">
+    <iframe id="preview" src="/" title="Vista previa de EsquirolDev"></iframe>
+  </div>
+</section>
+
+<div class="local" id="local" hidden>
+  <div class="local__box">
+    <h1>Este panel necesita el servidor de Vite</h1>
+    <p>Lo has abierto como archivo (<code>file://</code>). Así el navegador no deja que el panel cargue la web ni le aplique las propuestas.</p>
+    <p>Arranca el servidor en la carpeta <code>esquiroldev</code>:</p>
+    <pre><code>npm run dev</code></pre>
+    <p>y abre <a href="http://localhost:5173/propuestas/">http://localhost:5173/propuestas/</a>.</p>
+  </div>
+</div>
+<script>
+  if (location.protocol === 'file:') {
+    document.querySelector('.panel').hidden = true;
+    document.querySelector('.stage').hidden = true;
+    document.getElementById('local').hidden = false;
+    document.body.style.display = 'block';
+  }
+</script>
+<script type="module" src="./panel.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap");
+
+/* Nova — component styles. Every value comes from tokens.css. Prefix: nv- */
+body { margin: 0; font-family: var(--font-sans); font-size: 16px; line-height: 24px; background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; }
+.nv-row { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding: var(--space-5); }
+.nv-stack { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-5); }
+.nv-focus:focus-visible, .nv-btn:focus-visible, .nv-input:focus-visible, .nv-switch:focus-visible, .nv-tab:focus-visible, .nv-navlink:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+/* Button */
+.nv-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 550; height: 38px; padding: 0 var(--space-4); border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer; white-space: nowrap; transition: background var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast); }
+.nv-btn-sm { height: 30px; padding: 0 var(--space-3); font-size: 13px; }
+.nv-btn-lg { height: 46px; padding: 0 var(--space-5); font-size: 15px; }
+.nv-btn-primary { background: var(--nova); color: var(--on-nova); }
+.nv-btn-primary:hover { background: var(--nova-ink); }
+.nv-btn-secondary { background: var(--surface-raised); color: var(--ink); border-color: var(--line-strong); box-shadow: var(--shadow-sm); }
+.nv-btn-secondary:hover { background: var(--surface-sunken); }
+.nv-btn-ghost { background: transparent; color: var(--ink); }
+.nv-btn-ghost:hover { background: var(--surface-sunken); }
+.nv-btn-danger { background: var(--surface-raised); color: var(--danger); border-color: var(--danger); }
+.nv-btn-danger:hover { background: var(--danger-soft); }
+.nv-btn:disabled { opacity: .45; cursor: not-allowed; }
+.nv-btn-arrow { font-family: var(--font-mono); font-weight: 500; transition: transform var(--duration-fast); }
+.nv-btn:hover .nv-btn-arrow { transform: translateX(2px); }
+
+/* Input */
+.nv-field { display: flex; flex-direction: column; gap: 6px; min-width: 240px; }
+.nv-label { font-size: 14px; line-height: 20px; font-weight: 550; color: var(--ink); }
+.nv-input { font-family: var(--font-sans); font-size: 15px; line-height: 22px; height: 40px; box-sizing: border-box; padding: 0 var(--space-3); border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface-raised); color: var(--ink); transition: border-color var(--duration-fast); }
+.nv-input::placeholder { color: var(--ink-subtle); }
+.nv-input:hover { border-color: var(--ink-muted); }
+.nv-input:focus-visible { border-color: var(--nova); }
+.nv-field-invalid .nv-input { border-color: var(--danger); }
+.nv-hint { font-size: 13px; line-height: 18px; color: var(--ink-muted); }
+.nv-field-invalid .nv-hint { color: var(--danger); }
+
+/* Badge */
+.nv-badge { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .02em; padding: 2px var(--space-2); border-radius: var(--radius-xs); background: var(--surface-sunken); color: var(--ink-muted); border: 1px solid var(--line); }
+.nv-badge-dot { width: 6px; height: 6px; border-radius: var(--radius-full); background: currentColor; flex: none; }
+.nv-badge-nova { background: var(--nova-soft); color: var(--nova-ink); border-color: transparent; }
+.nv-badge-signal { background: var(--signal-soft); color: var(--signal); border-color: transparent; }
+.nv-badge-success { background: var(--success-soft); color: var(--success); border-color: transparent; }
+.nv-badge-warning { background: var(--warning-soft); color: var(--warning); border-color: transparent; }
+.nv-badge-danger { background: var(--danger-soft); color: var(--danger); border-color: transparent; }
+.nv-badge-info { background: var(--info-soft); color: var(--info); border-color: transparent; }
+
+/* Eyebrow — Nova's typographic signature */
+.nv-eyebrow { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-muted); }
+.nv-eyebrow::before { content: ""; width: 6px; height: 6px; background: var(--nova); border-radius: 1px; }
+
+/* Card */
+.nv-card { background: var(--surface-raised); border: 1px solid var(--line); border-radius: var(--radius-md); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); transition: box-shadow var(--duration-fast), border-color var(--duration-fast); }
+.nv-card-interactive { cursor: pointer; }
+.nv-card-interactive:hover { box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+.nv-card-title { margin: 0; font-family: var(--font-display); font-size: 21px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.nv-card-body { margin: 0; font-size: 15px; line-height: 22px; color: var(--ink-muted); }
+.nv-card-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-3); margin-top: var(--space-1); border-top: 1px solid var(--line); font-family: var(--font-mono); font-size: 13px; line-height: 16px; color: var(--ink-subtle); }
+
+/* Switch */
+.nv-switch-wrap { display: inline-flex; align-items: center; gap: var(--space-3); font-size: 15px; color: var(--ink); cursor: pointer; }
+.nv-switch { position: relative; width: 40px; height: 22px; flex: none; border-radius: var(--radius-full); border: 1px solid var(--line-strong); background: var(--surface-sunken); cursor: pointer; padding: 0; transition: background var(--duration-base), border-color var(--duration-base); }
+.nv-switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: var(--radius-full); background: var(--ink-muted); transition: transform var(--duration-base), background var(--duration-base); }
+.nv-switch[aria-checked="true"] { background: var(--nova); border-color: var(--nova); }
+.nv-switch[aria-checked="true"]::after { transform: translateX(18px); background: var(--on-nova); }
+
+/* Tabs */
+.nv-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-sm); background: var(--surface-sunken); border: 1px solid var(--line); }
+.nv-tab { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 550; padding: 5px var(--space-3); border: 0; border-radius: 4px; background: transparent; color: var(--ink-muted); cursor: pointer; transition: color var(--duration-fast), background var(--duration-fast); }
+.nv-tab:hover { color: var(--ink); }
+.nv-tab[aria-selected="true"] { background: var(--surface-raised); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+/* Alert */
+.nv-alert { display: grid; grid-template-columns: auto 1fr; gap: 2px var(--space-3); padding: var(--space-3) var(--space-4); border-radius: var(--radius-md); background: var(--info-soft); color: var(--ink); }
+.nv-alert-icon { grid-row: span 2; font-family: var(--font-mono); font-weight: 600; font-size: 14px; line-height: 22px; color: var(--info); }
+.nv-alert-title { font-weight: 600; font-size: 15px; line-height: 22px; color: var(--ink); }
+.nv-alert-body { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.nv-alert-success { background: var(--success-soft); } .nv-alert-success .nv-alert-icon { color: var(--success); }
+.nv-alert-warning { background: var(--warning-soft); } .nv-alert-warning .nv-alert-icon { color: var(--warning); }
+.nv-alert-danger { background: var(--danger-soft); } .nv-alert-danger .nv-alert-icon { color: var(--danger); }
+
+/* Navbar */
+.nv-nav { display: flex; align-items: center; gap: var(--space-6); height: 60px; padding: 0 var(--space-5); background: var(--surface); border-bottom: 1px solid var(--line); }
+.nv-wordmark { display: inline-flex; align-items: baseline; gap: 3px; font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -.03em; color: var(--ink); text-decoration: none; }
+.nv-wordmark::after { content: ""; width: 7px; height: 7px; background: var(--nova); border-radius: 1px; }
+.nv-wordmark-sub { font-family: var(--font-mono); font-weight: 500; font-size: 13px; letter-spacing: 0; color: var(--ink-muted); margin-left: 6px; order: 2; }
+.nv-navlinks { display: flex; gap: var(--space-1); flex: 1; }
+.nv-navlink { font-size: 14px; line-height: 20px; font-weight: 550; color: var(--ink-muted); text-decoration: none; padding: 6px var(--space-3); border-radius: var(--radius-sm); }
+.nv-navlink:hover { color: var(--ink); background: var(--surface-sunken); }
+.nv-navlink[aria-current="page"] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--nova); border-radius: 0; }
+.nv-nav-actions { display: flex; gap: var(--space-2); align-items: center; }

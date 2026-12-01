@@ -1,0 +1,18 @@
+# Dependencias y build
+node_modules/
+dist/
+
+# Herramientas locales / cachés
+.taste-skill/
+.impeccable/
+.claude/
+Claude outputs/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+.env
+.env.*

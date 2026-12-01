@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <script src="theme.js"></script>
+  <title>NovaHub · demo</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0e0f11" media="(prefers-color-scheme: dark)">
+  <link rel="stylesheet" href="nova/tokens.css">
+  <link rel="stylesheet" href="nova/bundle.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="nova-puente.css">
+  <style>
+    .nh-demo{position:fixed;left:16px;bottom:16px;z-index:50;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:var(--radius-full);background:#17181b;color:#eeeeea;font:500 13px/18px var(--font-mono);box-shadow:var(--shadow-md)}
+    .nh-demo a{color:#ff8a5c;text-decoration:none}
+    .nh-demo a:hover{text-decoration:underline}
+    .nh-demo-dot{width:7px;height:7px;border-radius:50%;background:#a6e33a}
+    @media (max-width:720px){.nh-demo{bottom:92px;left:10px}}
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div id="toasts" aria-live="polite"></div>
+  <!-- Demo: demo-data.js (respuestas grabadas) y demo-api.js (API simulada) van antes que el panel real -->
+  <script src="demo-data.js"></script>
+  <script src="demo-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

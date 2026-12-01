@@ -1,0 +1,94 @@
+/* Hallmark · component: contact form + contact buttons · genre: modern-minimal · theme: project tokens (system.css) · states: 8 · contrast: pass · v2.0.0 */
+/* critique: one form, one filled button; the other ways in are quiet outlined buttons, so the form stays the action */
+
+:root {
+  --p-error: #b42318;
+  --p-ok: #1d7a46;
+  --p-inv-error: #ff8a80;
+  --p-inv-ok: #7ad69d;
+}
+.ground-inverse, .footer--dark { --p-error: var(--p-inv-error); --p-ok: var(--p-inv-ok); }
+
+/* ---------------------------------------------------------------- layout inside footer.closing */
+.closing__cta > .contact { flex: 1 1 auto; align-content: start; row-gap: var(--s-7); }
+.contact__intro { display: flex; flex-direction: column; gap: var(--s-6); }
+.contact__intro .section-head { margin-bottom: 0; }
+.closing .contact__links, .contact__links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-3); }
+.contact__note { min-height: 1lh; margin: calc(var(--s-3) * -1) 0 0; font-size: var(--t-small); color: var(--muted); }
+
+/* ---------------------------------------------------------------- the GitHub link in the nav */
+.nav__gh { display: inline-flex; align-items: center; gap: var(--s-2); }
+.nav__gh .ic { --ic-s: 18px; }
+
+/* ---------------------------------------------------------------- contact buttons (outlined, icon first) */
+.closing .cbtn, .cbtn {
+  display: inline-flex; align-items: center; gap: var(--s-3);
+  min-height: 48px; height: auto; padding: 0 var(--s-5) 0 var(--s-4);
+  border: 1px solid var(--line-strong); border-radius: var(--r-btn);
+  background: var(--bg); color: var(--ink);
+  font: 500 var(--t-body)/1 var(--font-text); text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), transform 90ms var(--ease);
+}
+.cbtn .ic { --ic-s: 20px; }
+.cbtn__glyph { flex: none; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) {
+  .cbtn:hover, .cbtn.is-hover { background: color-mix(in oklab, var(--bg) 92%, var(--ink)); border-color: color-mix(in oklab, var(--ink) 40%, transparent); }
+}
+.cbtn:focus-visible, .cbtn.is-focus { outline: 2px solid var(--action); outline-offset: 2px; transition: none; }
+.cbtn:active, .cbtn.is-active { transform: translateY(1px); }
+.cbtn:disabled, .cbtn[aria-disabled="true"], .cbtn.is-disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.cbtn[aria-busy="true"], .cbtn.is-loading { cursor: progress; }
+.cbtn.is-error { border-color: var(--p-error); }
+.cbtn.is-done, .cbtn.is-success { border-color: var(--p-ok); }
+.cbtn.is-done .cbtn__glyph, .cbtn.is-success .cbtn__glyph { color: var(--p-ok); }
+
+/* ---------------------------------------------------------------- the form */
+.cform { display: flex; flex-direction: column; gap: var(--s-4); }
+.cform__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
+.cform__field { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.cform label { font: 500 var(--t-small)/1.3 var(--font-text); color: var(--ink); }
+.cform__req { font-weight: 400; color: var(--muted); }
+
+.cform input, .cform textarea {
+  width: 100%; min-width: 0; box-sizing: border-box;
+  min-height: 48px; padding: var(--s-3) var(--s-4);
+  border: 1px solid color-mix(in oklab, var(--ink) 45%, transparent); border-radius: var(--r-sm);
+  background: var(--bg); color: var(--ink);
+  font: 400 var(--t-body)/1.375 var(--font-text);
+  outline: 2px solid transparent; outline-offset: -3px;
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+.cform textarea { min-height: 7rem; resize: vertical; }
+.cform ::placeholder { color: var(--muted); opacity: 1; }
+@media (hover: hover) {
+  .cform :is(input, textarea):hover:not(:disabled), .cform :is(input, textarea).is-hover { background: color-mix(in oklab, var(--bg) 96%, var(--ink)); }
+}
+.cform :is(input, textarea):focus-visible, .cform :is(input, textarea).is-focus { outline-color: var(--action); border-color: var(--ink); transition: none; }
+.cform :is(input, textarea):disabled, .cform :is(input, textarea).is-disabled { opacity: .55; cursor: not-allowed; }
+.cform :is(input, textarea)[aria-invalid="true"] { border-color: var(--p-error); }
+
+.cform__help { min-height: 1lh; margin: 0; font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+.cform__field:has([aria-invalid="true"]) .cform__help { color: var(--p-error); }
+
+.cform__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.cform__submit[aria-busy="true"] { cursor: progress; }
+.cform__submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+.cform__status { flex: 1 1 16rem; min-height: 1lh; margin: 0; font-size: var(--t-small); line-height: 1.4; color: var(--muted); }
+.cform__status.is-error { color: var(--p-error); }
+.cform__status.is-ok { color: var(--p-ok); }
+
+/* ---------------------------------------------------------------- smaller screens */
+@media (max-width: 1023px) {
+  .contact > .span-5, .contact > .span-6 { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+  .cform__row { grid-template-columns: minmax(0, 1fr); }
+  .closing .contact__links { align-items: stretch; }
+  .closing .cbtn { width: 100%; }
+  .cform__submit { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cbtn, .cform input, .cform textarea { transition: none; }
+  .cbtn:active { transform: none; }
+}
