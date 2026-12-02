@@ -233,6 +233,22 @@
     html.form-visible .actionbar { transform: translateY(100%); visibility: hidden; }
   }
 
+  /* ritmo: cada sección mide lo que su contenido (no una pantalla entera), con 96px entre una y otra;
+     el hero y el pie conservan su altura. Los bloques .fill, que antes se estiraban hasta el pie de la
+     pantalla, toman una altura propia */
+  main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-height: 0; padding: var(--s-9) 0 0; }
+  main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
+  main > .ground-surface { padding-bottom: var(--s-9); }
+  main > :is(section, .section) > .wrap > .fill { flex: none; }
+  #novahub .app-shot { height: clamp(320px, 58vh, 600px); }
+  #arquitectura .arq-panel { min-height: clamp(360px, 52vh, 520px); }
+  footer.closing { padding-top: var(--s-9); }
+  @media (max-width: 639px) {
+    main > :is(section, .section):not(.hero, .section--hero) { padding-top: var(--s-8); }
+    main > .ground-surface { padding-bottom: var(--s-8); }
+    footer.closing { padding-top: var(--s-8); }
+  }
+
   /* idiomas: ES · EN · CA en la barra, en mono como los datos; el actual en tinta con la raya naranja */
   .lang { display: inline-flex; align-items: center; gap: 2px; font: 500 13px/1 var(--font-mono); letter-spacing: .02em; }
   .lang a { position: relative; display: inline-flex; align-items: center; min-height: 32px; padding: 0 6px; color: var(--muted); text-decoration: none; transition: color 160ms ease; }
