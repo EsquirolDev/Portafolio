@@ -170,3 +170,11 @@ const server = createServer(async (req, res) => {
 server.listen(PORT, () => {
   console.log(`Servicio de contacto en http://localhost:${PORT}${DRY_RUN ? ' (DRY_RUN: no envía correos)' : ''}`);
 });
+
+// al parar el contenedor (SIGTERM) o con Ctrl+C: deja de aceptar peticiones y sale
+for (const sig of ['SIGTERM', 'SIGINT']) {
+  process.on(sig, () => {
+    server.close(() => process.exit(0));
+    setTimeout(() => process.exit(0), 3000).unref();
+  });
+}

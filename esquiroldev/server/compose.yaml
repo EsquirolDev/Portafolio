@@ -14,7 +14,9 @@ services:
     # CONTACT_PORT (en el .env) es el puerto del servidor; dentro del contenedor siempre es 3001.
     ports:
       - "127.0.0.1:${CONTACT_PORT:-3011}:3001"
-    # DNS fijos: con Podman sin root el contenedor a veces no resuelve con el DNS del servidor
+    # red pasta (Podman sin root): la red puente que crea compose no tenía salida a internet
+    # y el contenedor no llegaba a smtp.gmail.com
+    network_mode: pasta
     dns:
       - 1.1.1.1
       - 8.8.8.8
