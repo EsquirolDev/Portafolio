@@ -28,6 +28,18 @@ Con el servicio arrancado, `npm run dev` en `esquiroldev/` ya funciona: Vite man
 
 ## En el servidor de casa
 
+### Con Podman o Docker Compose (NovaHub)
+
+```bash
+cd esquiroldev/server
+cp .env.example .env      # y rellénalo
+podman compose up -d --build
+```
+
+El contenedor escucha solo en `127.0.0.1:3001`. Si la web también corre en un contenedor, pon los dos en la misma red y apunta el proxy a `http://contacto:3001`.
+
+### Sin contenedor
+
 Deja el servicio corriendo (por ejemplo con systemd o `pm2 start index.js --node-args="--env-file=.env"`) y haz que nginx le pase `/api/` en el mismo dominio que la web:
 
 ```nginx

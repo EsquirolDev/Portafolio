@@ -1,0 +1,16 @@
+# Servicio de contacto del portafolio.
+# podman compose up -d --build   (o docker compose up -d --build)
+# Lee la configuración del .env de esta carpeta (copia .env.example).
+services:
+  contacto:
+    build:
+      context: .
+      dockerfile: Containerfile
+    container_name: esquiroldev-contacto
+    env_file: .env
+    environment:
+      PORT: "3001"
+    # solo accesible desde la propia máquina: nginx o el túnel le pasan /api/
+    ports:
+      - "127.0.0.1:3001:3001"
+    restart: unless-stopped
