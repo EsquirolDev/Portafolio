@@ -492,7 +492,7 @@
             <div><dt data-i18n="fLangs">idiomas</dt><dd data-i18n="fLangsV">catalán, castellano, inglés B2</dd></div>
           </dl>
         </div>
-        <form class="span-6 start-7 cform" data-endpoint="" data-to="sergicollpastor@gmail.com" novalidate aria-labelledby="close-h">
+        <form class="span-6 start-7 cform" data-endpoint="/api/contact" data-to="sergicollpastor@gmail.com" novalidate aria-labelledby="close-h">
           <div class="cform__row">
             <div class="cform__field">
               <label for="cf-name" data-i18n="lName">Nombre <span class="cform__req">obligatorio</span></label>
@@ -508,6 +508,11 @@
           <div class="cform__field">
             <label for="cf-company" data-i18n="lCompany">Empresa</label>
             <input id="cf-company" name="empresa" type="text" autocomplete="organization">
+          </div>
+          <!-- campo trampa para bots: oculto a personas y lectores de pantalla -->
+          <div class="cform__hp" aria-hidden="true">
+            <label for="cf-web">Web</label>
+            <input id="cf-web" name="web" type="text" tabindex="-1" autocomplete="off">
           </div>
           <div class="cform__field">
             <label for="cf-msg" data-i18n="lMsg">Mensaje <span class="cform__req">obligatorio</span></label>

@@ -1,6 +1,6 @@
 // Contact form + "copy my email" button.
-// data-endpoint on the form: a URL that accepts a POST of FormData and answers JSON (Formspree, Web3Forms,
-// your own server...). While it is empty, the form opens the visitor's mail app with the message filled in.
+// data-endpoint on the form: a URL that accepts a JSON POST and answers JSON (the service in /server).
+// While it is empty, the form opens the visitor's mail app with the message filled in.
 
 // los textos salen de /i18n.js (castellano, inglés o catalán); sin él, en castellano
 const T = (key, fallback, vars) => {
@@ -85,7 +85,15 @@ document.querySelectorAll('form.cform').forEach((form) => {
     label.textContent = T('sending', 'Enviando…');
     say('', null);
     try {
-      const r = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      const r = await fetch(endpoint, {
+        method: 'POST',
+        body: JSON.stringify(Object.fromEntries(data)),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      });
+      if (r.status === 429) {
+        say(T('sendRate', 'Has enviado varios mensajes seguidos. Espera unos minutos o escríbeme a {to}.', { to: form.dataset.to }), 'error');
+        return;
+      }
       if (!r.ok) throw new Error(String(r.status));
       form.reset();
       fields.forEach((f) => { delete f.dataset.touched; f.removeAttribute('aria-invalid'); });

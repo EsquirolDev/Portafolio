@@ -1,0 +1,17 @@
+{
+  "name": "esquiroldev-contact",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Recibe el formulario de contacto del portafolio y lo reenvía por email.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node --env-file=.env index.js",
+    "dev": "node --env-file=.env --watch index.js"
+  },
+  "dependencies": {
+    "nodemailer": "^10.6.3"
+  }
+}

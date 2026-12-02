@@ -172,6 +172,7 @@
     sending: { es: 'Enviando…', en: 'Sending…', ca: 'Enviant…' },
     sent: { es: 'Mensaje enviado. Te contestaré a {email}.', en: 'Message sent. I’ll reply to {email}.', ca: 'Missatge enviat. Et contestaré a {email}.' },
     sendFailed: { es: 'No se ha podido enviar. Prueba otra vez en un minuto o escríbeme a {to}.', en: 'It couldn’t be sent. Try again in a minute or write to me at {to}.', ca: 'No s’ha pogut enviar. Torna-ho a provar d’aquí a un minut o escriu-me a {to}.' },
+    sendRate: { es: 'Has enviado varios mensajes seguidos. Espera unos minutos o escríbeme a {to}.', en: 'You’ve sent several messages in a row. Wait a few minutes or write to me at {to}.', ca: 'Has enviat diversos missatges seguits. Espera uns minuts o escriu-me a {to}.' },
     emailCopied: { es: 'Email copiado', en: 'Email copied', ca: 'Correu copiat' },
     inClipboard: { es: '{value} está en tu portapapeles.', en: '{value} is on your clipboard.', ca: '{value} és al teu porta-retalls.' },
     copyFailed: { es: 'No he podido copiarlo. Mi email es {value}.', en: 'I couldn’t copy it. My email is {value}.', ca: 'No l’he pogut copiar. El meu correu és {value}.' }

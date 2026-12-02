@@ -9,6 +9,7 @@ Portafolio personal de **Sergi Coll Pastor**, alumno de DAW en Sant Josep Obrer 
 ├── esquiroldev/          # La web del portafolio (proyecto Vite)
 │   ├── index.html        # Página principal
 │   ├── public/           # Recursos estáticos: kit de diseño, imágenes, demos, CV, i18n
+│   ├── server/           # Servicio de contacto (Node): envía el formulario por email
 │   ├── propuestas/       # Propuestas de diseño exploradas
 │   ├── shots/            # Capturas de referencia
 │   └── vite.config.js
