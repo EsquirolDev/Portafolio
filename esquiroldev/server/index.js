@@ -10,6 +10,11 @@ const DRY_RUN = env.DRY_RUN === '1';
 const TRUST_PROXY = env.TRUST_PROXY === '1';
 const ALLOWED = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
 const MAX_BODY = 16 * 1024; // 16 KB: de sobra para un mensaje de texto
+// Remitente del correo: MAIL_FROM si está (p. ej. contacto@novaasist.dev con Resend), si no la cuenta SMTP (Gmail)
+const FROM = {
+  name: env.MAIL_FROM_NAME || 'Portafolio · EsquirolDev',
+  address: env.MAIL_FROM || env.SMTP_USER || 'dry-run@localhost',
+};
 
 if (!DRY_RUN) {
   for (const k of ['SMTP_USER', 'SMTP_PASS', 'MAIL_TO']) {
@@ -135,7 +140,7 @@ async function handleContact(req, res) {
 
   try {
     const info = await transport.sendMail({
-      from: { name: 'Portafolio · EsquirolDev', address: env.SMTP_USER || 'dry-run@localhost' },
+      from: FROM,
       to: env.MAIL_TO || 'dry-run@localhost',
       replyTo: { name: data.nombre, address: data.email },
       subject: `Contacto desde el portafolio: ${who}`,
