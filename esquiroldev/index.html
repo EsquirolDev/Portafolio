@@ -119,10 +119,13 @@
   /* "Sergi Coll" grande en el pie */
   /* el pie ocupa dos pantallas: el formulario en la primera; en la segunda, las columnas arriba y el nombre
      a lo ancho, abajo, sobre la línea legal */
-  footer.closing.g2 .closing__links { align-self: stretch; display: flex; flex-direction: column; gap: var(--s-7); }
-  .footer__name { margin: auto 0 0; font: 300 clamp(64px, 17vw, 256px)/.86 var(--font-display); letter-spacing: -0.055em; white-space: nowrap; color: var(--ink); }
+  footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) auto; }
+  footer.closing.g2 .closing__links { display: flex; flex-direction: column; gap: var(--s-7); }
+  .footer__name { margin: 0; font: 300 clamp(64px, 17vw, 256px)/.86 var(--font-display); letter-spacing: -0.055em; white-space: nowrap; color: var(--ink); }
   .footer__name b { font-weight: 800; }
-  /* la experiencia como historial de versiones: la versión en el borde, la línea del git log en el
+  /* al pasar por encima de un enlace o botón, se pone naranja */
+  :is(.nav__link, .nav__logo, .footer ul a, .link, .repo, .btn--secondary, .cbtn, .nv__btn:not(.nv__btn--pri)) { transition: color .15s, border-color .15s; }
+  :is(.nav__link, .nav__logo, .footer ul a, .link, .repo, .btn--secondary, .cbtn, .nv__btn:not(.nv__btn--pri)):is(:hover, :focus-visible) { color: var(--accent); border-color: var(--accent); }  /* la experiencia como historial de versiones: la versión en el borde, la línea del git log en el
      margen del split y el contenido en la misma línea que el resto de splits de la página */
   .changelog { list-style: none; margin: 0; padding: 0; }
   .ver { row-gap: var(--s-1); padding-block: var(--s-4); }
