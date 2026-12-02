@@ -36,7 +36,7 @@ cp .env.example .env      # y rellénalo
 podman compose up -d --build
 ```
 
-El contenedor escucha solo en `127.0.0.1:3001`. Si la web también corre en un contenedor, pon los dos en la misma red y apunta el proxy a `http://contacto:3001`.
+El contenedor escucha solo en `127.0.0.1:3011` (cámbialo con `CONTACT_PORT` en el `.env`). Si la web también corre en un contenedor, pon los dos en la misma red y apunta el proxy a `http://contacto:3001`.
 
 ### Sin contenedor
 
