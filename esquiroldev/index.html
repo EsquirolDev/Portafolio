@@ -119,7 +119,9 @@
   /* "Sergi Coll" grande en el pie */
   /* el pie ocupa dos pantallas: el formulario en la primera; en la segunda, las columnas arriba y el nombre
      a lo ancho, abajo, sobre la línea legal */
-  footer.closing.g2 > .wrap { grid-template-rows: minmax(0, 1fr) auto; }
+  /* el pie mide una pantalla (el formulario) más lo que ocupen los enlaces: sin hueco entre ambos */
+  footer.closing.g2 { height: auto; min-height: 0; }
+  footer.closing.g2 > .wrap { height: auto; grid-template-rows: minmax(calc(100vh - var(--padt) - var(--padb) - var(--bar)), auto) auto; grid-template-rows: minmax(calc(100svh - var(--padt) - var(--padb) - var(--bar)), auto) auto; }
   footer.closing.g2 .closing__links { display: flex; flex-direction: column; gap: var(--s-7); }
   .footer__name { margin: 0; font: 300 clamp(64px, 17vw, 256px)/.86 var(--font-display); letter-spacing: -0.055em; white-space: nowrap; color: var(--ink); }
   .footer__name b { font-weight: 800; }
