@@ -239,6 +239,8 @@
   main > :is(section, .section):not(.hero, .section--hero) { height: auto; min-height: 0; padding: var(--s-9) 0 0; }
   main > :is(section, .section):not(.hero, .section--hero) > :is(.wrap, .container) { height: auto; }
   main > .ground-surface { padding-bottom: var(--s-9); }
+  /* la sección justo antes de un cambio de fondo también deja su hueco abajo, para que el contenido no toque el borde */
+  main > :is(section, .section):has(+ .ground-surface) { padding-bottom: var(--s-9); }
   main > :is(section, .section) > .wrap > .fill { flex: none; }
   #novahub .app-shot { height: clamp(320px, 58vh, 600px); }
   #arquitectura .arq-panel { min-height: clamp(360px, 52vh, 520px); }
@@ -246,6 +248,7 @@
   @media (max-width: 639px) {
     main > :is(section, .section):not(.hero, .section--hero) { padding-top: var(--s-8); }
     main > .ground-surface { padding-bottom: var(--s-8); }
+    main > :is(section, .section):has(+ .ground-surface) { padding-bottom: var(--s-8); }
     footer.closing { padding-top: var(--s-8); }
   }
 
