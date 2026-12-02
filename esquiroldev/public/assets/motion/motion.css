@@ -82,10 +82,11 @@ html:not([data-motion="off"]) a.pill:hover { background: color-mix(in oklab, var
 /* .link and links in running text: a rest line, and the ink line draws left to right on hover and
    leaves to the right. A link in a sentence rests on its own colour at 45% (about 3.3:1 on its
    ground), so it reads as a link even when it is the same colour as the text (WCAG 1.4.1); .link
-   and .m-link carry an arrow or sit alone and rest on the faint hairline */
+   and .m-link carry an arrow or sit alone and rest on the faint hairline. --m-sweep recolours the
+   ink line without redeclaring the whole background */
 html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a, .footer .link) {
   text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--m-rest, var(--line-strong)), var(--m-rest, var(--line-strong)));
+  background-image: linear-gradient(var(--m-sweep, currentColor), var(--m-sweep, currentColor)),linear-gradient(var(--m-rest, var(--line-strong)), var(--m-rest, var(--line-strong)));
   background-repeat: no-repeat; background-size: 0% 1px, 100% 1px;
   background-position: right 0 bottom 0, 0 100%;
   transition: background-size var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease);

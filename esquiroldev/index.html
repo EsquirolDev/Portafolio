@@ -93,7 +93,7 @@
   /* el acento cálido */
   .hero__kicker .dot { background: var(--warm); }
   .mo-wh strong .mo-w, .mo-wh strong .mo-w.is-on { color: var(--warm); }
-  html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a, .footer .link) { background-image: linear-gradient(var(--warm), var(--warm)), linear-gradient(var(--m-rest, var(--line-strong)), var(--m-rest, var(--line-strong))); }
+  html:not([data-motion="off"]) :is(.link, .m-link, p a:not([class]), .footer ul a, .footer .link) { --m-sweep: var(--warm); }
   ::selection { background: color-mix(in oklab, var(--warm) 26%, transparent); }
   :focus-visible { outline-color: var(--warm); }
   /* la tarjeta de NovaHub, viva: punto verde y, al pasar el ratón, dónde corre */
